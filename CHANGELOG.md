@@ -3,6 +3,24 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.11.29
+
+### What Changed
+- **Kirotux Wayfire Premium now opens on the live ISO, next to the installer**, the same as the Hyprland and niri
+  editions. Before, its Welcome page waited for the first login after install, so the live session showed only
+  Calamares.
+
+### Technical Details
+- `[autostart] premium_welcome` no longer skips `/run/archiso/bootmnt`:
+  `sh -c 'command -v kirotux-wayfire-premium >/dev/null && exec kirotux-wayfire-premium --first-login'`. This matches
+  the other premium apps' `/etc/xdg/autostart` `--first-login` entry, which has no live check. The `--first-login`
+  mark is written to the live user's home, which the install doesn't keep, so the installed system still gets its
+  Welcome page once. The line stays outside kiro_final's `Live ISO only`…`calamares_polkit` strip range.
+
+### Files Modified
+- etc/skel/.config/wayfire.ini
+- CHANGELOG.md
+
 ## 2026.11.19
 
 ### What Changed
