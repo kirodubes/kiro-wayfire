@@ -3,6 +3,22 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files.
+- Print and Super+Print work (bound to the Print key's real name, KEY_SYSRQ).
+- Super+Ctrl+L opens the lock-screen wallpaper picker.
+
+### Technical Details
+- Promoted from the testing twin kiro-wayfire-nemesis (8f6cd57): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/wayfire.ini`
+- `etc/skel/.config/wayfire/keybindings.txt`
+- `usr/bin/kiro-wayfire-session`
+
 ## 2026.11.29
 
 ### What Changed

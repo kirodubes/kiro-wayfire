@@ -18,4 +18,8 @@
 export QT_QPA_PLATFORMTHEME=gtk3
 export QT_STYLE_OVERRIDE=kvantum
 
+# A user made before this edition was installed has no config: kiro-seed-config (kiro-system-files) copies it
+# from /etc/skel when missing; guarded, since this package does not depend on kiro-system-files.
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/wayfire.ini .config/wayfire .config/fuzzel .config/waybar/config-wayfire.jsonc || true
+
 exec wayfire "$@"
