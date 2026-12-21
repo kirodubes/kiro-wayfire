@@ -54,7 +54,6 @@ azerty_binds() {
         $0 == "close_top_view = <super> KEY_Q | <super> <shift> KEY_Q | <alt> KEY_F4" {
             print "close_top_view = <super> KEY_A | <super> <shift> KEY_A | <alt> KEY_F4"; next }
         $0 == "toggle_always_on_top = <super> <shift> KEY_A" { print "toggle_always_on_top = <super> <shift> KEY_Q"; next }
-        $0 == "binding_wall_selector = <alt> KEY_W" { print "binding_wall_selector = <alt> KEY_Z"; next }
         $0 == "binding_usbwriter = <ctrl> <alt> KEY_M" { print "binding_usbwriter = <ctrl> <alt> KEY_SEMICOLON"; next }
         $0 == "binding_volume = <super> KEY_V | <ctrl> <alt> KEY_U | <super> <ctrl> KEY_A" {
             print "binding_volume = <super> KEY_V | <ctrl> <alt> KEY_U | <super> <ctrl> KEY_Q"; next }

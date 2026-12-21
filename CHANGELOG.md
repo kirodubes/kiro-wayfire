@@ -3,6 +3,19 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector**, the same key as on ohmychadwm, every X11 TWM
+  and the full desktops (Erik: "should be on all wayland"). Alt+W no longer opens it: Super+Ctrl+Space is the
+  only selector key now. Ctrl+Alt+W (fastfetch-tweak-tool) is unchanged.
+- `binding_wall_selector = <super> <ctrl> KEY_SPACE`; the AZERTY line in `keyboard-from-installer.sh` that moved Alt+W to Alt+Z is gone (Space sits in the same place on every layout).
+
+### Files Modified
+- `etc/skel/.config/wayfire.ini`
+- `etc/skel/.config/wayfire/keybindings.txt`
+- `etc/skel/.config/wayfire/scripts/keyboard-from-installer.sh`
+
 ## 2026.12.20
 
 ### What Changed

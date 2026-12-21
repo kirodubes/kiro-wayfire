@@ -123,7 +123,7 @@
   alt + F                 Favorite wallpaper + pywal recolor
   alt + Up                Pause wallpaper
   alt + Down              Resume wallpaper
-  alt + W                 Wallpaper selector
+  super + ctrl + Space    Wallpaper selector
   alt + shift + N         Next wallpaper + pywal recolor
   alt + shift + P         Previous wallpaper + pywal recolor
   alt + shift + T         Trash wallpaper + pywal recolor
