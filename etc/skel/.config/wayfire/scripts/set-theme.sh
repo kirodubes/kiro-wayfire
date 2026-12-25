@@ -51,6 +51,32 @@ set +u
 source "$CACHE"   # exports $background $foreground $cursor $color0 … $color15
 set -u
 
+# On a light palette pywal's colours are often too pale to read on the bar, on a dark one some are too dim.
+# Mix such a colour with black (light background) or white (dark background) until its WCAG contrast is enough.
+# pywal's own --contrast measures against the picture's average colour, not against the background used here.
+readable() {
+    local hex="${1#\#}" bg="${background#\#}"
+    awk -v r="$((16#${hex:0:2}))" -v g="$((16#${hex:2:2}))" -v b="$((16#${hex:4:2}))" \
+        -v br="$((16#${bg:0:2}))" -v bg="$((16#${bg:2:2}))" -v bb="$((16#${bg:4:2}))" -v want="$2" '
+        function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4 }
+        function lum(x, y, z) { return 0.2126 * lin(x) + 0.7152 * lin(y) + 0.0722 * lin(z) }
+        function mix(c) { return int(c + (goal - c) * step / 50 + 0.5) }
+        BEGIN {
+            back = lum(br, bg, bb); goal = back > 0.18 ? 0 : 255
+            for (step = 0; step <= 50; step++) {
+                l = lum(mix(r), mix(g), mix(b))
+                if ((l > back ? (l + 0.05) / (back + 0.05) : (back + 0.05) / (l + 0.05)) >= want) break
+            }
+            if (step > 50) step = 50
+            printf "#%02x%02x%02x", mix(r), mix(g), mix(b)
+        }'
+}
+for n in 1 2 3 4 5 6 9 10 11 12 13 14; do
+    name="color${n}"
+    printf -v "$name" '%s' "$(readable "${!name}" 4.5)"
+done
+color8="$(readable "$color8" 3.5)"   # muted text: workspaces without windows
+
 # #rrggbb → "r g b 1.0" (wayfire's float-RGBA colour format).
 hex2float() {
     local hex="${1#\#}"

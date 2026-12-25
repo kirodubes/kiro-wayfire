@@ -3,6 +3,21 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.25
+
+### What Changed
+- **The bar is readable with every wallpaper.** On a light desktop the volume, the system figures and the workspace numbers could be
+  very pale on the white bar, and on a dark one some colours were too dim. The terminal colours and the window border get
+  the same correction.
+
+### Technical Details
+- `set-theme.sh`: new `readable()` (awk) mixes a pywal colour with black (light background) or white (dark background) until its WCAG
+  contrast with the background is 4.5, or 3.5 for `color8` (muted text). Colours that already reach it stay as they are.
+  pywal16's own `--contrast` is not used: it measures against the picture's average colour, not the palette's background.
+
+### Files Modified
+- `etc/skel/.config/wayfire/scripts/set-theme.sh`
+
 ## 2026.12.21
 
 ### What Changed
