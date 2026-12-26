@@ -3,6 +3,21 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.26
+
+### What Changed
+- **The logout menu covers every screen.** With windows open on more than one screen it was tiled between them like an ordinary window. New users get
+  this by itself. In an existing `~/.config/wayfire.ini`, set under `[simple-tile]`:
+  `tile_by_default = !(app_id is "org.archlinux.logout")`
+
+### Technical Details
+- `tile_by_default = all` also caught `archlinux-logout`, and it was a race whether the tiling or the full screen won.
+- Tested on riker (NVIDIA, three screens): three out of three times all screens dark; other windows still tile; combined with a rule of KiroTux Wayfire
+  Premium (`(...) & !((app_id is "Alacritty"))`) both work.
+
+### Files Modified
+- `etc/skel/.config/wayfire.ini`
+
 ## 2026.12.25
 
 ### What Changed
