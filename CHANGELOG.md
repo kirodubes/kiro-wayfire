@@ -18,6 +18,13 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ### Files Modified
 - `etc/skel/.config/wayfire.ini`
 
+### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool
+
+- **What Changed:** Super + Ctrl + Shift + V opens the Virtual Machine Tweak Tool (Erik), next to G for the Gaming Tweak Tool, the same key on every Kiro
+  desktop. With Virtual Machine Tweak Tool Premium installed it opens Premium.
+- **Technical Details:** the key was free here. New users get it; existing users keep their own configuration.
+- **Files Modified:** `wayfire.ini`, `keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.12.25
 
 ### What Changed
