@@ -3,6 +3,22 @@
 All notable changes to **kiro-wayfire** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.28
+
+### Updates now reach people who already use this edition
+
+- **What Changed:** a new key or a fix in Kiro's `wayfire.ini` reaches existing users with the package update, at their next login, and everything
+  they changed stays. Until now it reached new installs only. The shortcut overview (Super + Ctrl + S) and Kiro's scripts are kept current too.
+- **Technical Details:** wayfire has no include, so `update-config.py` compares every option at login, before wayfire starts: what Kiro shipped when
+  the file was last brought up to date, what the file says now, what Kiro ships now. Only an option that still has Kiro's old value follows.
+  The first time, the starting point is the shipped version that looks most like the user's file. Colours from `set-theme.sh`, the installer's
+  layout and the AZERTY shortcuts don't count as changes by the user. Options owned by Kirotux Wayfire Premium stay; what its Reset puts back is
+  updated. A new shortcut on keys the user gave to something else is left out. Backups: `~/.config/wayfire/.kiro-before-update-*.ini`, the last five.
+  Links and configs of the user's own are left alone. The recipe ships every version of `wayfire.ini` from the git history.
+- **Tests:** `tests/test_update_config.py`: all shipped versions, QWERTY and AZERTY, end up current; user edits, Premium, links.
+- **Files Modified:** `usr/bin/kiro-wayfire-session`, `usr/share/kiro-wayfire/update-config.py`, `tests/test_update_config.py`, `README.md`,
+  `CLAUDE.md`, `CHANGELOG.md`; recipe `PKGBUILD`
+
 ## 2026.12.26
 
 ### What Changed

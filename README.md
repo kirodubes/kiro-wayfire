@@ -28,6 +28,15 @@ One wallpaper drives every colour. At login `set-theme.sh` runs pywal on the wal
 the palette out to waybar, mako, and the wayfire window borders, then live-reloads each. Re-theme
 any time with `~/.config/wayfire/scripts/set-theme.sh /path/to/wallpaper.jpg`.
 
+## Updates and your own changes
+
+Change what you like in `~/.config/wayfire.ini`. When an update brings a new shortcut or a fix, you
+get it at your next login, and everything you changed or removed stays as you left it. A new
+shortcut never takes keys you already use for something else.
+
+The file from before an update is kept as `~/.config/wayfire/.kiro-before-update-<date>.ini` (the
+last five). If `wayfire.ini` is a link, or a config of your own, it is never touched.
+
 ## How to install
 
 ```sh

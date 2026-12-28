@@ -22,4 +22,35 @@ export QT_STYLE_OVERRIDE=kvantum
 # from /etc/skel when missing; guarded, since this package does not depend on kiro-system-files.
 [ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/wayfire.ini .config/wayfire .config/fuzzel .config/waybar/config-wayfire.jsonc || true
 
+# Package updates reach a user's config here, at login and before wayfire reads it. Nothing in this part can stop the
+# session: on any error the files stay as they were.
+share=/usr/share/kiro-wayfire
+golden=/usr/share/kiro/kiro-wayfire
+
+# wayfire.ini, one option at a time: what the user changed stays (see the script).
+python3 -I "$share/update-config.py" || true
+
+# The other files are replaced whole, only when they are still exactly as Kiro once shipped them. A link is never touched.
+# keybindings.txt is what the shortcut overview (Super+Ctrl+S) shows.
+shipped() {
+	sum=$(sha256sum < "$1" 2>/dev/null) || return 1
+	grep -qx "${sum%% *}" "$share/shipped-hashes.txt"
+}
+
+refresh_files() {
+	for new in "$golden"/wayfire/scripts/*.sh "$golden/wayfire/keybindings.txt" \
+		"$golden/waybar/config-wayfire.jsonc" "$golden/fuzzel/fuzzel.ini"; do
+		[ -f "$new" ] || continue
+		old="$HOME/.config/${new#"$golden"/}"
+		[ -L "$old" ] && continue
+		if [ -e "$old" ]; then
+			cmp -s "$new" "$old" && continue
+			shipped "$old" || continue
+		fi
+		mkdir -p "${old%/*}" && cp -p "$new" "$old.kiro-new" && mv -f "$old.kiro-new" "$old" || rm -f "$old.kiro-new"
+	done
+}
+
+refresh_files || true
+
 exec wayfire "$@"

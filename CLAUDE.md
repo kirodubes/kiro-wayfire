@@ -7,6 +7,11 @@ line (sibling to [kiro-hyprland](../kiro-hyprland/CLAUDE.md)). Public, open-core
 
 ## Edition spec (the WM-variable matrix)
 - **Compositor:** wayfire 0.10.x (wlroots-based, 3D/Compiz-style — cube, expo, wobbly, wrot, zoom).
+- **Updates for existing users (2026-12-28):** edit Kiro's defaults in `etc/skel/.config/wayfire.ini` as before. `kiro-wayfire-session` runs
+  `usr/share/kiro-wayfire/update-config.py` at login: a 3-way comparison per option (base / user / new). The recipe ships every version of
+  `wayfire.ini` from the git history, so commit before building. **A new script that edits the user's `wayfire.ini` must have its options in
+  `SCRIPT_KEYS` (or in the AZERTY table)**, else its edits look like the user's. Run `python3 -m unittest tests/test_update_config.py` after
+  every change to `wayfire.ini` or the script.
 - **Config language:** INI, **single file** `etc/skel/.config/wayfire.ini` (no include mechanism,
   unlike niri's modular KDL). `[core] plugins =` is the master switch; `[command]` holds app
   launchers; window management lives in the plugin sections.
